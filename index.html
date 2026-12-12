@@ -1,0 +1,355 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Wallsong · your desktop, singing along</title>
+<meta name="description" content="Wallsong turns your Windows desktop into live lyrics that move to the beat of whatever you're playing. Free for Windows 10 and 11.">
+<meta name="theme-color" content="#0a050f">
+<!-- The picture and text WhatsApp, Telegram and Facebook show when this link is shared. -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Wallsong">
+<meta property="og:title" content="Wallsong · your desktop, singing along">
+<meta property="og:description" content="Live lyrics on your wallpaper that move to the beat. Free for Windows, one click to download.">
+<meta property="og:url" content="https://myles-kipngeno.github.io/get-wallsong/">
+<meta property="og:image" content="https://myles-kipngeno.github.io/get-wallsong/preview.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 34 34'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0' stop-color='%23ff2d87'/%3E%3Cstop offset='1' stop-color='%237b2cff'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='34' height='34' rx='10' fill='url(%23g)'/%3E%3Cpath d='M9.5 20.2v-6.4M14.2 23.2V10.8M18.9 21.3v-8.6M23.6 24.3V9.7' stroke='%23fff' stroke-width='3.4' stroke-linecap='round'/%3E%3C/svg%3E">
+<style>
+  :root {
+    --bg: #0a050f;
+    --ink: #fff;
+    --ink-2: rgba(255, 255, 255, 0.72);
+    --ink-3: rgba(255, 255, 255, 0.5);
+    --pink: 255, 45, 135;
+    --purple: 123, 44, 255;
+    --line: rgba(255, 255, 255, 0.12);
+    --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
+    color-scheme: dark;
+  }
+  * { box-sizing: border-box; }
+  html, body { margin: 0; }
+  body {
+    min-height: 100vh;
+    background:
+      radial-gradient(60vmax 50vmax at 8% 0%, rgba(var(--pink), 0.22), transparent 65%),
+      radial-gradient(60vmax 55vmax at 100% 100%, rgba(var(--purple), 0.28), transparent 65%),
+      var(--bg);
+    color: var(--ink);
+    font: 16px/1.5 "Segoe UI Variable Text", "Segoe UI", Inter, system-ui, -apple-system, "Helvetica Neue", Arial, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+  a { color: inherit; }
+  .wrap { width: min(1120px, calc(100% - 40px)); margin: 0 auto; }
+
+  /* Top bar */
+  .top { display: flex; align-items: center; gap: 12px; padding: 26px 0 0; }
+  .brand { display: flex; align-items: center; gap: 11px; font-weight: 700; font-size: 20px; letter-spacing: -0.01em; text-decoration: none; }
+  .brand svg { border-radius: 10px; box-shadow: 0 6px 18px rgba(var(--pink), 0.35); }
+
+  /* Hero */
+  .hero { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.08fr); gap: 56px; align-items: center; padding: 64px 0 40px; }
+  h1 {
+    margin: 0;
+    font-family: "Segoe UI Variable Display", "Segoe UI", Inter, system-ui, sans-serif;
+    font-size: clamp(40px, 5.6vw, 66px);
+    line-height: 1.02;
+    letter-spacing: -0.035em;
+    font-weight: 800;
+  }
+  h1 em { font-style: normal; background: linear-gradient(90deg, #ff5aa5, #a874ff); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .lead { margin: 20px 0 30px; font-size: 19px; color: var(--ink-2); max-width: 30em; }
+
+  .get { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; }
+  .btn {
+    display: inline-flex; align-items: center; gap: 12px;
+    padding: 18px 30px 18px 24px;
+    border-radius: 999px;
+    border: 0;
+    background: linear-gradient(135deg, rgb(var(--pink)), rgb(var(--purple)));
+    color: #fff;
+    font: inherit; font-size: 19px; font-weight: 700; letter-spacing: -0.01em;
+    text-decoration: none;
+    cursor: pointer;
+    box-shadow: 0 14px 36px rgba(var(--pink), 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.3);
+    transition: transform 180ms var(--ease), box-shadow 180ms ease, filter 180ms ease;
+  }
+  .btn:hover { transform: translateY(-2px); box-shadow: 0 18px 44px rgba(var(--pink), 0.45), inset 0 1px 0 rgba(255, 255, 255, 0.3); filter: brightness(1.06); }
+  .btn:active { transform: scale(0.98); }
+  .btn:focus-visible, .ghost:focus-visible, summary:focus-visible { outline: 3px solid #ffb3d6; outline-offset: 3px; }
+  .btn svg { flex: none; }
+  .note { font-size: 14px; color: var(--ink-3); }
+  .note b { color: var(--ink-2); font-weight: 600; }
+  .ghost {
+    display: inline-flex; align-items: center; gap: 10px;
+    padding: 14px 22px; border-radius: 999px;
+    border: 1px solid var(--line); background: rgba(255, 255, 255, 0.06);
+    color: #fff; font: inherit; font-size: 16px; font-weight: 600; text-decoration: none; cursor: pointer;
+  }
+  .ghost:hover { background: rgba(255, 255, 255, 0.1); }
+  .phone-only { display: none; }
+  .is-phone .phone-only { display: flex; }
+  .is-phone .pc-only { display: none; }
+  .phone-card {
+    flex-direction: column; gap: 12px; align-items: stretch;
+    padding: 18px; border-radius: 22px; border: 1px solid var(--line); background: rgba(255, 255, 255, 0.05);
+  }
+  .phone-card p { margin: 0; color: var(--ink-2); }
+  .phone-card .btn { justify-content: center; font-size: 17px; padding: 16px 22px; }
+  .phone-card .ghost { justify-content: center; }
+
+  /* The little desktop */
+  .scene { position: relative; }
+  .screen {
+    position: relative; aspect-ratio: 16 / 10; border-radius: 20px; overflow: hidden;
+    background:
+      radial-gradient(70% 60% at 15% 10%, rgba(var(--pink), 0.38), transparent 70%),
+      radial-gradient(70% 70% at 95% 100%, rgba(var(--purple), 0.5), transparent 70%),
+      #120a1c;
+    box-shadow: 0 40px 90px rgba(0, 0, 0, 0.6), 0 0 0 1px rgba(255, 255, 255, 0.08);
+  }
+  .screen::after {
+    /* The edge glow, breathing with the beat. */
+    content: ""; position: absolute; inset: 0; border-radius: inherit;
+    box-shadow: inset 0 0 0 3px rgba(255, 90, 165, 0.9), inset 0 0 38px rgba(var(--pink), 0.75), inset 0 0 90px rgba(var(--purple), 0.5);
+    animation: beat 0.5s ease-out infinite;
+    pointer-events: none;
+  }
+  @keyframes beat { 0% { opacity: 1; } 70%, 100% { opacity: 0.38; } }
+  .clock { position: absolute; left: 6%; top: 7%; font-weight: 300; font-size: clamp(20px, 2.6vw, 34px); letter-spacing: -0.02em; color: rgba(255, 255, 255, 0.85); }
+  .lyrics {
+    position: absolute; left: 0; right: 0; top: 22%; height: 46%; overflow: hidden; text-align: center;
+    -webkit-mask-image: linear-gradient(transparent, #000 32%, #000 68%, transparent);
+    mask-image: linear-gradient(transparent, #000 32%, #000 68%, transparent);
+  }
+  .track { animation: rise 12s cubic-bezier(0.5, 0, 0.2, 1) infinite; }
+  .track p { margin: 0; height: 33.333%; display: flex; align-items: center; justify-content: center; font-weight: 800; letter-spacing: -0.02em; font-size: clamp(16px, 2.2vw, 27px); }
+  .lyrics .track { height: 100%; }
+  @keyframes rise {
+    0%, 16% { transform: translateY(0); }
+    20%, 36% { transform: translateY(-33.333%); }
+    40%, 56% { transform: translateY(-66.666%); }
+    60%, 76% { transform: translateY(-100%); }
+    80%, 96% { transform: translateY(-133.333%); }
+    100% { transform: translateY(-166.666%); }
+  }
+  /* Pops next to "fire" each time that line comes round. */
+  .emoji { display: inline-block; margin: 0 0 0.45em 0.12em; font-size: 1.25em; opacity: 0; animation: pop 12s var(--ease) infinite; }
+  @keyframes pop {
+    0% { opacity: 0; transform: scale(0.3) rotate(-18deg); }
+    2% { opacity: 1; transform: scale(1.2) rotate(6deg); }
+    4%, 12% { opacity: 1; transform: scale(1) rotate(0); }
+    16%, 100% { opacity: 0; transform: translateY(-14px) scale(0.9); }
+  }
+  .bar {
+    position: absolute; left: 50%; bottom: 8%; transform: translateX(-50%);
+    width: 56%; height: 13%; border-radius: 999px; display: flex; align-items: center; gap: 4%; padding: 0 3%;
+    background: rgba(255, 255, 255, 0.1); box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.16);
+    -webkit-backdrop-filter: blur(10px); backdrop-filter: blur(10px);
+  }
+  .bar i { display: block; height: 62%; aspect-ratio: 1; border-radius: 22%; background: linear-gradient(135deg, rgb(var(--pink)), rgb(var(--purple))); flex: none; }
+  .bar span { flex: 1; display: grid; gap: 14%; }
+  .bar span b { display: block; height: 7px; border-radius: 4px; background: rgba(255, 255, 255, 0.8); width: 70%; }
+  .bar span b + b { background: rgba(255, 255, 255, 0.38); width: 45%; height: 6px; }
+  .bar u { width: 0; height: 0; border-left: 12px solid #fff; border-top: 8px solid transparent; border-bottom: 8px solid transparent; margin-right: 2%; }
+  .stand { width: 18%; height: 22px; margin: 0 auto; background: linear-gradient(#1b1424, #0e0a14); clip-path: polygon(22% 0, 78% 0, 100% 100%, 0 100%); }
+  .base { width: 34%; height: 8px; margin: 0 auto; border-radius: 6px; background: #1b1424; }
+
+  /* Steps */
+  .steps { padding: 30px 0 20px; }
+  h2 { margin: 0 0 22px; font-size: 28px; letter-spacing: -0.02em; }
+  .grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .step {
+    position: relative; padding: 22px 22px 24px; border-radius: 22px;
+    background: rgba(255, 255, 255, 0.05); border: 1px solid var(--line);
+    transition: border-color 300ms ease, background 300ms ease, transform 300ms var(--ease);
+  }
+  .step.is-now { border-color: rgba(255, 90, 165, 0.75); background: rgba(var(--pink), 0.1); transform: translateY(-3px); }
+  .num {
+    width: 34px; height: 34px; border-radius: 50%; display: grid; place-items: center; margin-bottom: 14px;
+    font-weight: 800; background: linear-gradient(135deg, rgb(var(--pink)), rgb(var(--purple)));
+  }
+  .step h3 { margin: 0 0 6px; font-size: 19px; letter-spacing: -0.01em; }
+  .step p { margin: 0; color: var(--ink-2); font-size: 15.5px; }
+  .step .small { margin-top: 10px; font-size: 13.5px; color: var(--ink-3); }
+  .chips { display: flex; align-items: center; flex-wrap: wrap; gap: 8px; margin: 12px 0 2px; }
+  .chip { padding: 6px 12px; border-radius: 8px; background: #fff; color: #0b3a75; font-weight: 700; font-size: 14px; border: 1px solid rgba(0, 0, 0, 0.08); }
+  .chip.blue { background: #0b5cad; color: #fff; }
+  .then { color: var(--ink-3); font-size: 14px; }
+  .after { margin: 18px 0 0; color: var(--ink-2); font-size: 16px; }
+  .after b { color: #fff; }
+
+  /* Questions */
+  .faq { padding: 26px 0 30px; display: grid; gap: 10px; max-width: 780px; }
+  details { border-radius: 16px; background: rgba(255, 255, 255, 0.04); border: 1px solid var(--line); }
+  summary { cursor: pointer; padding: 16px 18px; font-weight: 600; list-style: none; display: flex; justify-content: space-between; gap: 12px; }
+  summary::-webkit-details-marker { display: none; }
+  summary::after { content: "+"; color: var(--ink-3); font-weight: 400; font-size: 20px; line-height: 1; }
+  details[open] summary::after { content: "\2212"; }
+  details p { margin: 0; padding: 0 18px 16px; color: var(--ink-2); }
+
+  footer { padding: 26px 0 40px; color: var(--ink-3); font-size: 14px; border-top: 1px solid var(--line); }
+
+  @media (max-width: 860px) {
+    .hero { grid-template-columns: 1fr; gap: 36px; padding-top: 36px; }
+    .scene { order: -1; max-width: 520px; }
+    .grid { grid-template-columns: 1fr; }
+    .lead { font-size: 17px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .screen::after, .track, .emoji { animation: none; }
+    .emoji { opacity: 1; }
+  }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <header class="top">
+    <a class="brand" href="./" aria-label="Wallsong">
+      <svg width="38" height="38" viewBox="0 0 34 34" aria-hidden="true"><defs><linearGradient id="m" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ff2d87"/><stop offset="1" stop-color="#7b2cff"/></linearGradient></defs><rect width="34" height="34" rx="10" fill="url(#m)"/><path d="M9.5 20.2v-6.4M14.2 23.2V10.8M18.9 21.3v-8.6M23.6 24.3V9.7" stroke="#fff" stroke-width="3.4" stroke-linecap="round"/></svg>
+      Wallsong
+    </a>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div>
+        <h1>Your desktop,<br><em>singing along.</em></h1>
+        <p class="lead">Play a song and Wallsong puts its lyrics on your wallpaper, moving with the beat. It works with Spotify, YouTube Music, Boomplay and most music apps.</p>
+
+        <div class="get pc-only">
+          <a class="btn" id="download" href="#" download>
+            <svg width="24" height="24" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 4v11M7.5 10.8 12 15.3l4.5-4.5M5 19.5h14" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            <span id="download-label">Download for Windows</span>
+          </a>
+          <div class="note" id="download-note"><b>Free</b> · Windows 10 and 11 · no sign up</div>
+        </div>
+
+        <div class="get phone-only phone-card">
+          <p><b>Wallsong is for Windows computers.</b> Send this page to yourself, then open it on your PC.</p>
+          <a class="btn" id="send-self" href="#">
+            <svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M4.6 19.4 20.2 12 4.6 4.6l-.1 5.7L15 12 4.5 13.7z" fill="#fff"/></svg>
+            Send it to my WhatsApp
+          </a>
+          <button class="ghost" id="copy-link" type="button">Copy the link</button>
+        </div>
+      </div>
+
+      <div class="scene" aria-hidden="true">
+        <div class="screen">
+          <div class="clock">9:41</div>
+          <div class="lyrics">
+            <div class="track">
+              <p>Every beat a little closer</p>
+              <p>Turn it up, I can feel the fire<span class="emoji">🔥</span></p>
+              <p>Hold the note, don't let it go</p>
+              <p>Lights down low, the city glows</p>
+              <p>Sing it back to me tonight</p>
+              <p>Every beat a little closer</p>
+              <p>Turn it up, I can feel the fire<span class="emoji">🔥</span></p>
+              <p>Hold the note, don't let it go</p>
+            </div>
+          </div>
+          <div class="bar"><i></i><span><b></b><b></b></span><u></u></div>
+        </div>
+        <div class="stand"></div>
+        <div class="base"></div>
+      </div>
+    </section>
+
+    <section class="steps" id="steps">
+      <h2>Install it in three steps</h2>
+      <div class="grid">
+        <div class="step" id="step-1">
+          <div class="num">1</div>
+          <h3>Download</h3>
+          <p>Click the pink button. A file called <b>Wallsong-Setup.exe</b> downloads.</p>
+          <p class="small">If your browser says the file isn't commonly downloaded, choose <b>Keep</b>. In Edge that's under the <b>...</b> button.</p>
+        </div>
+        <div class="step" id="step-2">
+          <div class="num">2</div>
+          <h3>Open the file</h3>
+          <p>Click the file at the top of your browser, or open it from your <b>Downloads</b> folder.</p>
+          <p class="small">If Windows says "Windows protected your PC", click:</p>
+          <div class="chips"><span class="chip">More info</span><span class="then">then</span><span class="chip blue">Run anyway</span></div>
+        </div>
+        <div class="step" id="step-3">
+          <div class="num">3</div>
+          <h3>Play a song</h3>
+          <p>Click <b>Install</b>, then play any song. Your desktop starts singing along.</p>
+          <p class="small">Windows shows that blue box for new apps from small makers. It only asks once.</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="faq" aria-label="Questions">
+      <details>
+        <summary>Is it free?</summary>
+        <p>Yes. No account, no ads, nothing to pay.</p>
+      </details>
+      <details>
+        <summary>Which music apps work?</summary>
+        <p>Any app that shows the song in Windows' media controls: Spotify, YouTube Music or Boomplay in your browser, the Spotify app, Apple Music and more.</p>
+      </details>
+      <details>
+        <summary>How do I close or remove it?</summary>
+        <p>To close it, right-click the Wallsong icon near the clock and choose Quit. To remove it, open Settings, then Apps, find Wallsong and choose Uninstall.</p>
+      </details>
+    </section>
+  </main>
+
+  <footer>Wallsong · a music wallpaper for Windows</footer>
+</div>
+
+<script>
+  // Where the installer lives: always the newest one on the get-wallsong releases.
+  var OWNER = "Myles-Kipngeno";
+  var REPO = "get-wallsong";
+  var ASSET = "Wallsong-Setup.exe";
+  var DOWNLOAD = "https://github.com/" + OWNER + "/" + REPO + "/releases/latest/download/" + ASSET;
+  var placeholder = OWNER.indexOf("__") === 0 || OWNER === "your-name";
+
+  var btn = document.getElementById("download");
+  btn.href = DOWNLOAD;
+
+  // Phones can't run Wallsong: offer to send the link to WhatsApp instead.
+  var ua = navigator.userAgent || "";
+  var phone = (navigator.userAgentData && navigator.userAgentData.mobile) || /Android|iPhone|iPad|iPod|Mobile/i.test(ua);
+  if (phone) document.documentElement.classList.add("is-phone");
+  var pageUrl = location.href.split("#")[0];
+  document.getElementById("send-self").href = "https://wa.me/?text=" + encodeURIComponent("Wallsong, to download on my PC: " + pageUrl);
+  document.getElementById("copy-link").addEventListener("click", function (e) {
+    var b = e.currentTarget;
+    var done = function () { b.textContent = "Link copied"; setTimeout(function () { b.textContent = "Copy the link"; }, 1800); };
+    if (navigator.clipboard) navigator.clipboard.writeText(pageUrl).then(done, function () {});
+  });
+
+  // Version and size of the newest installer, when GitHub answers.
+  if (!placeholder) {
+    fetch("https://api.github.com/repos/" + OWNER + "/" + REPO + "/releases/latest")
+      .then(function (r) { return r.ok ? r.json() : null; })
+      .then(function (rel) {
+        if (!rel) return;
+        var file = (rel.assets || []).filter(function (a) { return a.name === ASSET; })[0];
+        var size = file ? " · " + Math.max(1, Math.round(file.size / 1048576)) + " MB" : "";
+        var version = rel.tag_name ? " · version " + String(rel.tag_name).replace(/^v/i, "") : "";
+        document.getElementById("download-note").innerHTML = "<b>Free</b> · Windows 10 and 11" + size + version;
+      })
+      .catch(function () {});
+  }
+
+  // After the click: point at what to do next.
+  btn.addEventListener("click", function (e) {
+    if (placeholder) e.preventDefault();
+    document.getElementById("download-label").textContent = "Downloading... now open the file";
+    var steps = document.querySelectorAll(".step");
+    for (var i = 0; i < steps.length; i++) steps[i].classList.remove("is-now");
+    document.getElementById("step-2").classList.add("is-now");
+    setTimeout(function () { document.getElementById("download-label").textContent = "Download again"; }, 6000);
+    if (window.innerWidth < 860) document.getElementById("steps").scrollIntoView({ behavior: "smooth" });
+  });
+</script>
+</body>
+</html>
